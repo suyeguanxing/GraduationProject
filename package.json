@@ -23,7 +23,7 @@
     "@vue-flow/core": "^1.48.2",
     "@vue-flow/node-toolbar": "^1.1.1",
     "@vueuse/core": "^14.2.1",
-    "ai": "^6.0.145",
+    "ai": "^6.0.149",
     "ansi-to-vue3": "^0.1.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -32,7 +32,7 @@
     "media-chrome": "^4.18.3",
     "motion-v": "^2.2.0",
     "nanoid": "^5.1.7",
-    "reka-ui": "^2.9.3",
+    "reka-ui": "^2.9.4",
     "shiki": "^4.0.2",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.2",
@@ -40,7 +40,7 @@
     "vue": "beta",
     "vue-router": "4",
     "vue-stick-to-bottom": "^1.0.0",
-    "vue-stream-markdown": "^0.6.5"
+    "vue-stream-markdown": "^0.7.0-beta.4"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",

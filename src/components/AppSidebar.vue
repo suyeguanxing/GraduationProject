@@ -23,101 +23,122 @@ const navItems = [
 
 <script setup lang="ts">
 import {
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarGroup,
-    SidebarGroupContent,
-    SidebarGroupLabel,
-    SidebarHeader,
-    SidebarInset,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-    SidebarProvider,
-    SidebarRail,
-    SidebarTrigger,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
 } from '@/components/ui/sidebar'
-import { Home, Inbox, Search, Settings, Upload, PlusCircle } from 'lucide-vue-next'
+import { Search, Settings, Upload, PlusCircle, User2, HomeIcon } from 'lucide-vue-next'
+import DropdownMenu from './ui/dropdown-menu/DropdownMenu.vue';
+import DropdownMenuTrigger from './ui/dropdown-menu/DropdownMenuTrigger.vue';
+import DropdownMenuContent from './ui/dropdown-menu/DropdownMenuContent.vue';
+import DropdownMenuItem from './ui/dropdown-menu/DropdownMenuItem.vue';
 
 // 菜单内容
 const items = [
-    {
-        title: '主页',
-        url: '#',
-        icon: Home,
-    },
-    {
-        title: '新对话',
-        url: '#',
-        icon: PlusCircle,
-    },
-    {
-        title: '上传文件',
-        url: '#',
-        icon: Upload,
-    },
-    {
-        title: '历史记录',
-        url: '#',
-        icon: Search,
-    },
-    {
-        title: '设置',
-        url: '#',
-        icon: Settings,
-    },
+  {
+    title: '新对话',
+    url: '#',
+    icon: PlusCircle,
+  },
+  {
+    title: '上传文件',
+    url: '#',
+    icon: Upload,
+  },
+  {
+    title: '历史记录',
+    url: '#',
+    icon: Search,
+  },
+  {
+    title: '设置',
+    url: '#',
+    icon: Settings,
+  },
 ]
 
 </script>
 
 <template>
-    <SidebarProvider>
-        <Sidebar>
-            <SidebarHeader>
-                <SidebarMenu>
-                    <SidebarMenuItem>
-                        <SidebarMenuButton size="lg">
-                            <div
-                                class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                                <GalleryVerticalEnd class="size-4" />
-                            </div>
-                            <div class="grid flex-1 text-left text-sm leading-tight">
-                                <span class="truncate font-semibold">用户</span>
-                                <span class="truncate text-xs">用户名</span>
-                            </div>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                </SidebarMenu>
-            </SidebarHeader>
-            <SidebarContent>
-                <SidebarGroup>
-                    <SidebarGroupLabel>Application</SidebarGroupLabel>
-                    <SidebarGroupContent>
-                        <SidebarMenu>
-                            <SidebarMenuItem v-for="item in items" :key="item.title">
-                                <SidebarMenuButton as-child>
-                                    <a :href="item.url">
-                                        <component :is="item.icon" />
-                                        <span>{{ item.title }}</span>
-                                    </a>
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
-                        </SidebarMenu>
-                    </SidebarGroupContent>
-                </SidebarGroup>
-            </SidebarContent>
-            <SidebarFooter />
-            <SidebarRail />
-        </Sidebar>
-        <SidebarInset>
-            <header
-                class="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
-                <div class="flex items-center gap-2 px-4">
-                    <SidebarTrigger class="-ml-1" />
-                </div>
-            </header>
-            <router-view />
-        </SidebarInset>
-    </SidebarProvider>
+  <SidebarProvider>
+    <Sidebar variant="inset" collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg">
+              <HomeIcon/>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem v-for="item in items" :key="item.title">
+                <SidebarMenuButton as-child>
+                  <a :href="item.url">
+                    <component :is="item.icon" />
+                    <span>{{ item.title }}</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger as-child>
+                <SidebarMenuButton class="flex items-center justify-start gap-2">
+                  <User2 />
+                  <div class="flex-row">
+                    <div class="gap-2 flex-col">
+                      <div>陌仟 苏</div>
+                      <div>免费版</div>
+                    </div>
+                  </div>
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent side="top" class="w-(--reka-popper-anchor-width)">
+                <DropdownMenuItem>
+                  <span>Account</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <span>Billing</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <span>Sign out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+    <SidebarInset>
+      <header
+        class="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+        <div class="flex items-center gap-2 px-4">
+          <SidebarTrigger class="-ml-1" />
+        </div>
+      </header>
+      <router-view />
+    </SidebarInset>
+  </SidebarProvider>
 </template>
